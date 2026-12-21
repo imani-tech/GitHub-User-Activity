@@ -12,19 +12,20 @@ async function handleUserGitHubEvents() {
     if(response.ok){  
         let data = await response.json()
          let message;
-         data.forEach(events => {
-            switch(data.type){
+         data.forEach(event => {
+            switch(event.type){
         case 'PushEvent':
-            message = `Pushed changes to ${data.repo.name}`; 
+            message = `Pushed changes to ${event.repo.name}`; 
             break;
         case 'WatchEvent':
-            message = `Starred ${data.repo.name}`
+            message = `Starred ${event.repo.name}`
             break;
 
     }
+     console.log(message)
          });
           
-        console.log(data)
+       
     }else{
         console.error("Username unavailable")
     }
