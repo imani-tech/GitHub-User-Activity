@@ -1,0 +1,20 @@
+let username = process.argv[2]
+if(username){
+    //do something
+}else{
+    console.error("Please provide a GitHub username.")
+    console.log("Usage: node app.js <username>")
+    process.exit(1)
+}
+async function handleUserGitHubEvents() {
+    const url = `https://api.github.com/users/${username}/events`
+    const response = await fetch(url) 
+    console.log(response)
+    if(response.ok){
+        let data = await response.json()
+        console.log(data)
+    }else{
+        console.error("Username unavailable")
+    }
+}
+handleUserGitHubEvents()
