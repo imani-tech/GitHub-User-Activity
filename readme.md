@@ -117,5 +117,5 @@ Building this project helped me practise:
 
 ---
 
-**Author:** [Your GitHub username](https://github.com/your-username)
+**Author:** [Your GitHub username](https://github.com/imani-tech)
 
