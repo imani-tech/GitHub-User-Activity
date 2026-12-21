@@ -10,11 +10,23 @@ async function handleUserGitHubEvents() {
     const url = `https://api.github.com/users/${username}/events`
     const response = await fetch(url) 
     console.log(response)
-    if(response.ok){
+    if(response.ok){        
         let data = await response.json()
+         let message;
+          switch(data.type){
+        case 'PushEvent':
+            message = `Pushed changes to ${data.repo.name}`; 
+            break;
+        case 'WatchEvent':
+            message = `Starred ${data.repo.name}`
+            break;
+
+    }
         console.log(data)
     }else{
         console.error("Username unavailable")
     }
+   
+  
 }
 handleUserGitHubEvents()
