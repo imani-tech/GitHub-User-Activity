@@ -9,9 +9,25 @@ if(username){
 async function handleUserGitHubEvents() {
     try {
         const url = `https://api.github.com/users/${username}/events`
-        const response = await fetch(url)     
+        const response = await fetch(url) 
+        console.log(response)    
         if(!response.ok){ 
-            throw new Error(`Request failed-with status ${response.status}`)
+            let meaning;
+            switch(response.status){
+                case 404:
+                    meaning = 'GitHub user not found'
+                    break;
+                case 403:
+                    meaning = 'Forbidden or API rate limit exceeded'
+                    break;
+                case 500:
+                    meaning = 'GitHub server error'
+                    break;
+                default:
+                    meaning = 'Unknown error' 
+                    break;           
+            }
+            throw new Error(`Request failed with status ${response.status} ${meaning}`)
         } 
             let data = await response.json()
             let message;
