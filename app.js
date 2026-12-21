@@ -20,7 +20,15 @@ async function handleUserGitHubEvents() {
         case 'WatchEvent':
             message = `Starred ${event.repo.name}`
             break;
-
+        case 'IssuesEvent':
+            message = `Interacted with an issue.`
+            break;
+        case 'ForkEvent':
+            message = `Forked ${event.repo.name}`  
+            break;
+        default:
+             message = `Performed an activity in ${event.repo.name}`;
+             break;             
     }
      console.log(message)
          });
